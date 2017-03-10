@@ -1,3 +1,5 @@
+**This is just an unsupported log of how I personally set it up without any warranties.**
+
 # Apache Installation
 sudo apt update
 sudo apt install apache2
@@ -69,3 +71,42 @@ sudo a2ensite default-ssl.conf
 sudo service apache2 restart
 
 Now you can open https://<IP>/LegionTools and use the program.
+
+# Setup Debugging and IDE
+
+This assumes that PHP and the web server were set up as described in the following steps. I will use the in my opinion best IDE PhpStorm that is available from [Jetbrains](https://www.jetbrains.com/) (who offer free academic licenses at the time of writing).
+
+## Install XDebug
+sudo apt-get install php5-xdebug
+sudo vim /etc/php5/apache2/php.ini
+Add the following:
+[xdebug]
+zend_extension="/usr/lib/php5/20121212/xdebug.so"
+xdebug.remote_enable=1
+xdebug.remote_handler=dbgp
+xdebug.remote_mode=req
+xdebug.remote_host=127.0.0.1
+xdebug.remote_port=9000
+xdebug.idekey=PHPSTORM
+
+sudo service apache2 restart
+
+## Configure WebStorm
+Get Jetbrains IDE Support for Chrome: https://chrome.google.com/webstore/detail/jetbrains-ide-support/hmhgeddbohgjknpmjagkdomcpobmllji
+Note: On Ubuntu 14.04 I had to use Chromium (which is better anyways) for it to work, i.e. sudo apt install chromium-browser
+Either get bookmarklet or browser extension:
+Bookmarklet generation: https://www.jetbrains.com/phpstorm/marklets/
+Browser Extensions: https://confluence.jetbrains.com/display/PhpStorm/Browser+Debugging+Extensions
+--------------
+I picked: https://chrome.google.com/extensions/detail/eadndfjplgieldjbigjakmdgkmoaaaoc
+
+Start listening for debug session by clicking on telephone icon with bug and stop sign.
+
+### Debug Configuration
+Go into Run -> Edit Configurations... Select "JavaScript Debug", click on green plus button, enter URL (http://localhost/LegionTools/index.php) and name, e.g. "Debug LegionTools JS", click "OK".
+If web server is running you can now click on Bug next to combo box saying "Debug LegionTools JS".
+
+In Chrome, click bug icon of PHP debug extension, select "Debug". Bug will turn green. Alternatively, use bookmarklet to start debugger.
+You might want to add XDEBUG_SESSION_START parameter to URL in run configuration to start both debugs automatically, i.e. http://localhost/LegionTools/index.php?XDEBUG_SESSION_START=phpstorm
+
+This should provide a decent development environment. I will now go back to tackling the core tasks.
