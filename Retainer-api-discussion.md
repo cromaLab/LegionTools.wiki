@@ -13,7 +13,7 @@ From a high-level point of view, these are the required functions:
 
 ## Client API Call Stubs
 
-**parepare(int numFire, String task)**  // Tell the retainer you will need N people (soon). Use with negative number to retract a call (i.e. early termination).
+**prepare(int numFire, String task)**  // Tell the retainer you will need N people (soon). Use with negative number to retract a call (i.e. early termination).
 
 **call(int numFire, String fireToURL, String task)**  // Tell the retainer to forward N workers immediately (or as soon as possible)
 
